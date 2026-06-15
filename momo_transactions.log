@@ -1,0 +1,9 @@
+2026-06-16 03:29:29,781 - INFO - Deposit successful: +500,000 VND. Current Balance: 500,000
+2026-06-16 03:29:45,317 - ERROR - ValueError: invalid literal for int() with base 10: 'abc'
+2026-06-16 03:29:50,375 - ERROR - InvalidAmountError: Attempted to process -50000 VND.
+2026-06-16 04:10:04,762 - ERROR - InvalidAmountError: Attempted to process -50,000 VND.
+2026-06-16 04:10:19,540 - ERROR - InsufficientBalanceError: Attempted to transfer 15,000 with balance 0 VND.
+2026-06-16 04:10:35,870 - ERROR - ValueError: invalid literal for int() with base 10: 'abc'
+2026-06-16 04:10:59,250 - WARNING - High value transaction detected: 15,000,000 VND to 0912035468
+2026-06-16 04:10:59,251 - INFO - Transfer successful: -15,000,000 VND to 0912035468. Current Balance: 85,000,000
+2026-06-16 04:15:47,858 - INFO - Balance checked. Current Balance: 0
