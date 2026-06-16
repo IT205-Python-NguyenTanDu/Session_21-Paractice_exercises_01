@@ -1,18 +1,14 @@
 import logging
-wallet = 0
 
-logging.basicConfig(
-    filename="momo_transactions.log",
-    level=logging.DEBUG,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    encoding="utf-8"
-)
+logger = logging.getLogger(__name__)
+
+
 def handle_check_balance(balance):
-    """Display current wallet balance.
+    """Display the current wallet balance.
 
     Args:
-        balance: int
+        balance (int): Current wallet balance in VND.
     """
-    print("SỐ DƯ VÍ MOMO".center(20, "-"))
+    print("SỐ DƯ VÍ MOMO".center(40, "-"))
     print(f"Số dư hiện tại: {balance:,} VND.")
-    logging.info(f"Balance checked. Current Balance: {balance}")
+    logger.info("Balance checked. Current balance: %s VND.", balance)

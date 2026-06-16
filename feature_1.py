@@ -1,67 +1,65 @@
 import logging
-wallet = 0
 
-logging.basicConfig(
-    filename="momo_transactions.log",
-    level=logging.DEBUG,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    encoding="utf-8"
-)
+from exceptions import InvalidAmountError
+
+logger = logging.getLogger(__name__)
+
 
 def process_deposit(balance, amount):
     """Calculate new balance after deposit.
 
     Args:
-        balance: int
-        amount: int
+        balance (int): Current wallet balance in VND.
+        amount (int): Amount to deposit in VND.
 
     Returns:
-        balance: int
+        int: Updated balance after deposit.
 
     Raises:
-        ValueError: If amount is zero or negative.
+        InvalidAmountError: If amount is zero or negative.
     """
     if amount <= 0:
-        raise ValueError("InvalidAmountError")
+        raise InvalidAmountError(f"Deposit amount must be positive, got {amount}.")
     return balance + amount
 
+
 def get_amount(prompt):
-    """Get the amount the user enters.
+    """Prompt the user to enter a valid integer amount.
 
     Args:
-        prompt: str
+        prompt (str): Message displayed to the user.
 
     Returns:
-        value: int
-    """    
+        int: Validated integer entered by the user.
+    """
     while True:
         try:
             return int(input(prompt))
         except ValueError as e:
-            logging.error(f"ValueError: {e}")
-            print("[LỖI]: Vui lòng nhập số tiền hợp lệ")
+            logger.error("get_amount ValueError: %s", e)
+            print("[LỖI]: Vui lòng nhập số tiền hợp lệ.")
+
 
 def handle_deposit(balance):
-    """Process the deposited funds.
+    """Handle the deposit workflow: prompt, validate, update balance.
 
     Args:
-        balance: int
+        balance (int): Current wallet balance in VND.
 
     Returns:
-        balance: int
-    """    
-    print("NẠP TIỀN VÀO VÍ".center(20,"-"))
+        int: Updated balance after a successful deposit, or unchanged balance on error.
+    """
+    print("NẠP TIỀN VÀO VÍ".center(40, "-"))
     amount = get_amount("Nhập số tiền cần nạp: ")
 
-    if amount <= 0:
-        logging.error(
-            f"InvalidAmountError: Attempted to process {amount:,} VND."
-        )
-        print("[LỖI]: Số tiền giao dịch phải lớn hơn 0")
+    try:
+        balance = process_deposit(balance, amount)
+    except InvalidAmountError as e:
+        logger.error("InvalidAmountError: %s", e)
+        print("[LỖI]: Số tiền giao dịch phải lớn hơn 0.")
         return balance
 
-    balance += amount
-    logging.info(f"Deposit successful: +{amount:,} VND. Current Balance: {balance:,}")
+    logger.info("Deposit successful: +%s VND. Current balance: %s VND.", amount, balance)
     print(f"Nạp tiền thành công: +{amount:,} VND.")
     print(f"Số dư hiện tại: {balance:,} VND.")
     return balance

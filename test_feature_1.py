@@ -1,28 +1,30 @@
 import unittest
+
 from feature_1 import process_deposit
+from exceptions import InvalidAmountError
 
 
 class TestDeposit(unittest.TestCase):
     """Unit tests for deposit logic."""
 
     def test_deposit_success(self):
-        """Valid deposit should increase balance correctly."""
-        result = process_deposit(0, 500000)
-        self.assertEqual(result, 500000)
+        """Valid deposit into zero balance should return correct total."""
+        result = process_deposit(0, 500_000)
+        self.assertEqual(result, 500_000)
 
     def test_deposit_adds_to_existing_balance(self):
-        """Deposit should add to existing balance."""
-        result = process_deposit(200000, 300000)
-        self.assertEqual(result, 500000)
+        """Deposit should accumulate on top of an existing balance."""
+        result = process_deposit(200_000, 300_000)
+        self.assertEqual(result, 500_000)
 
     def test_deposit_invalid_negative(self):
-        """Negative amount should raise ValueError."""
-        with self.assertRaises(ValueError):
-            process_deposit(0, -100000)
+        """Negative amount should raise InvalidAmountError."""
+        with self.assertRaises(InvalidAmountError):
+            process_deposit(0, -100_000)
 
     def test_deposit_invalid_zero(self):
-        """Zero amount should raise ValueError."""
-        with self.assertRaises(ValueError):
+        """Zero amount should raise InvalidAmountError."""
+        with self.assertRaises(InvalidAmountError):
             process_deposit(0, 0)
 
 
